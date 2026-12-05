@@ -1,0 +1,13 @@
+name: focuscoach
+description: مدرب التركيز
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+flutter:
+  uses-material-design: true

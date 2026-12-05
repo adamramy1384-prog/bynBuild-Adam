@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="block_service_desc">تكتشف فتح التطبيقات اللي اخترتها أثناء جلسات التركيز وتقفلها. مبتقرأش أي محتوى ومبتبعتش أي بيانات.</string>
+</resources>

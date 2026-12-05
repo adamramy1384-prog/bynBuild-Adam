@@ -1,0 +1,35 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.35.0'
+      - name: Generate Android project
+        run: |
+          flutter create --platforms=android --org com.focuscoach --project-name focuscoach .
+          rm -rf test
+      - name: Apply native code
+        run: |
+          D=android/app/src/main/kotlin/com/focuscoach/focuscoach
+          mkdir -p "$D" android/app/src/main/res/xml android/app/src/main/res/values
+          cp native/kotlin/*.kt "$D/"
+          cp native/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp native/block_service_config.xml android/app/src/main/res/xml/
+          cp native/block_strings.xml android/app/src/main/res/values/
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: focuscoach-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
